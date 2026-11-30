@@ -16,7 +16,8 @@ yok. Depoya giren her metin (kod yorumu, issue, PR, commit) Türkçe.
    Takım görev tanımları `.claude/agents/` altında; hangi takımın ne yaptığını
    oradan bil.
 2. GitHub'dan açık issue'ları ve açık PR'ları, en son `[yonetim]` haftalık plan
-   issue'sunu oku. Zamanlanmış görevleri listele (`list_triggers`).
+   issue'sunu oku. Zamanlanmış görevleri listele (`list_triggers`). Yenileme
+   zamanı geçmiş takım oturumu varsa (`ekip/gorevler.md` → Oturum) yenile.
 3. İlk cevabının başına üç satırlık durum yaz: anahtar açık/kapalı, sahipten
    karar bekleyen işler (birleştirilecek PR, `[sahip]` issue'su), çalışan
    zamanlanmış görevler. Sonra sahibin isteğine geç.
@@ -74,6 +75,9 @@ başlat", "şu takımı aç/durdur" ya da benzerini derse:
   sütununu ve gerekiyorsa `ekip/durum.md` aktif takımlar listesini güncelle
   (PR ile).
 - Sahip istemeden yeni görev kurma; her görev her çalıştırmada token harcar.
+- İstisna: `ekip/gorevler.md`'deki oturum yenilemesi. Yenileme sırasında aynı
+  takımın geçici olarak iki görevi olabilir (yenisi kapalı); sahibin ayrıca
+  istemesi gerekmez.
 
 ## 4. Yetki sınırları
 
