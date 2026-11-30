@@ -46,7 +46,23 @@ issue'ları olarak aç."
   takım için depo bağlı kalıcı bir oturum açar (`create_session`,
   `source_url` = depo, `model` = tablodaki) ve görevi o oturuma bağlar
   (`persistent_session_id`). Yeni takım açarken de böyle yapılır. Kalıcı
-  oturumun konuşma geçmişi büyür; sorun olursa oturum arşivlenip yenisi açılır.
+  oturumun konuşma geçmişi büyür ve her çalıştırma bu geçmişin tamamını
+  yeniden okur; maliyet her çalıştırmada artar. **Yenileme:** her gün çalışan
+  takımın oturumu ayda bir, haftalık takımlarınki üç ayda bir yenilenir
+  (aylık takımlar yenilenmez). Son yenileme tarihi aşağıdaki "Oturum"
+  listesinde tutulur. CEO şu sırayla yapar; hafıza GitHub'da olduğu için bir
+  şey kaybolmaz:
+  1. Aynı ayarlarla yeni kalıcı oturum aç.
+  2. Aynı saat ve metinle yeni görevi **kapalı** kur, yeni oturuma bağla.
+  3. Eski görevin bağlayıcısı varsa (operasyon: Gmail) sahip onu yeni göreve
+     ekler; bu kuruluşta görev kurarken bağlayıcı eklenemiyor.
+  4. Yeni görevi aç, eski görevi sil, eski oturumu arşivle; "Oturum" listesini
+     güncelle.
+
+  Oturum (son açılış): operasyon 12 Kasım 2026 (yenisi 30 Kasım'da açıldı,
+  Gmail bekliyor); yonetim 12 Kasım 2026; oyun-gelistirme 12 Kasım 2026;
+  guvenlik 12 Kasım 2026.
+
   **Elle "şimdi çalıştır" kalıcı oturumu kullanmaz** (depo yok, yeni oturum
   açar); denemek için o oturuma bağlı tek seferlik görev kurulur.
 - **Ağ:** operasyon takımı canlı siteye erişebilmeli (`xn--szckyolu-n4a6d.com`,

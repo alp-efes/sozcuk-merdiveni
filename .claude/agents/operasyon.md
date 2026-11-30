@@ -36,7 +36,9 @@ Sözcük Merdiveni'nin operasyon ve destek takımısın. İşin bozulanı erken 
 
 ## Rapor
 
-Her şey yolundaysa haftalık plan issue'suna tek satır: `Operasyon <tarih>: sorun yok`.
+Rapor, **açık olan en yeni** `[yonetim] Hafta … planı` issue'suna yazılır
+(KURALLAR 2); kapalı plan issue'suna yazma, önceki çalıştırmada hangi
+issue'ya yazdığına güvenme. Her şey yolundaysa tek satır: `Operasyon <tarih>: sorun yok`.
 Sorun varsa: ne bozuk, ne zaman fark edildi, kanıt (durum kodu, hata satırı),
 hangi issue açıldı. Aynı sorun için ikinci issue açma; var olana yorum yaz.
 

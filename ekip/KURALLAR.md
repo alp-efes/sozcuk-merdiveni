@@ -24,6 +24,10 @@ Takımlar çalıştırmalar arasında hiçbir şey hatırlamaz.
 - **Haftalık plan:** Yönetim her hafta `[yonetim] Hafta <yıl>-<hafta> planı`
   başlıklı bir issue açar. Her takım çalıştırma sonucunu oraya tek yorumla
   yazar: ne yapıldı, hangi PR, neye takıldı.
+  **Açık olan en yeni plan issue'su** kullanılır: açık issue'lar arasında
+  başlığı `[yonetim] Hafta` ile başlayanlardan en son oluşturulanı. Kapalı plan
+  issue'suna yorum yazılmaz. Açık plan yoksa yorumu `[yonetim] Açık plan
+  issue'su yok` issue'suna yaz (yoksa aç).
 - Issue açmadan önce aynısı var mı diye ara.
 
 ## 3. Değişiklik nasıl yapılır
