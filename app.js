@@ -168,6 +168,7 @@ class WordLadder {
       btnNewGame: document.getElementById("btnNewGame"),
       btnRestart: document.getElementById("btnRestart"),
       btnMute:    document.getElementById("btnMute"),
+      btnYazi:    document.getElementById("btnYazi"),
       btnShare:   document.getElementById("btnShare"),
       btnCloseModal: document.getElementById("btnCloseModal"),
       tabDaily:   document.getElementById("tabDaily"),
@@ -213,6 +214,7 @@ class WordLadder {
     // Serbest oyun tercihleri (kalıcı): kelime uzunluğu ve zorluk
     this.lenPref = this.loadPref("sm_uzunluk", WordLadder.UZUNLUKLAR, 4);
     this.diffPref = this.loadPref("sm_zorluk", WordLadder.ZORLUKLAR, "orta");
+    this.buyukYazi(this.loadPref("sm_yazi", ["0", "1"], "0") === "1");   // büyük yazı tercihi
 
     // Oyun durumu
     this.db = null;       // { "3": {words, puzzles}, ... }
@@ -535,6 +537,14 @@ class WordLadder {
 
   savePref(anahtar, deger) {
     try { localStorage.setItem(anahtar, String(deger)); } catch (_) { /* önemli değil */ }
+  }
+
+  // Büyük yazıyı açar/kapatır: <html> sınıfı CSS'i değiştirir, düğme durumunu okuyucuya bildirir.
+  // kaydet verilirse tercih sm_yazi'ye yazılır (erişim yoksa oyun yine çalışır).
+  buyukYazi(ac, kaydet = false) {
+    document.documentElement.classList.toggle("yazi-buyuk", ac);
+    this.el.btnYazi?.setAttribute("aria-pressed", String(ac));
+    if (kaydet) this.savePref("sm_yazi", ac ? "1" : "0");
   }
 
   /* ---------- Günlük bulmaca sayacı ---------- */
@@ -1588,6 +1598,12 @@ class WordLadder {
     dokun(this.el.btnCloseYenile, () => this.showYenile(false));
     dokun(this.el.btnPlusBuy, () => this.buyPlus());
     dokun(this.el.btnPlusRestore, () => this.restorePlus());
+
+    // Büyük yazı aç/kapat
+    this.el.btnYazi.addEventListener("click", (e) => {
+      e.currentTarget.blur();
+      this.buyukYazi(!document.documentElement.classList.contains("yazi-buyuk"), true);
+    });
 
     // Ses aç/kapat
     this.el.btnMute.addEventListener("click", (e) => {
