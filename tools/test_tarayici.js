@@ -1741,7 +1741,9 @@ async function main() {
         return {
           basili: dugme.getAttribute("aria-pressed"), sinif: document.documentElement.classList.contains("yazi-buyuk"), kayit,
           tus: boy("#keyboard .key"), harf: boy(".tile"), baslik: boy(".brand-game"),
-          yatayKayma: document.documentElement.scrollWidth > innerWidth, baslikTasti: h.scrollWidth > h.clientWidth,
+          yatayKayma: document.documentElement.scrollWidth > innerWidth,
+          // Oyunun adı kendi kutusunda kırpılır (üç nokta); başlığın taşmasına bakmak bunu görmez
+          baslikTasti: h.scrollWidth > h.clientWidth || (() => { const m = document.querySelector(".brand-game"); return m.scrollWidth > m.clientWidth; })(),
           dokunma: Math.min(r.width, r.height), ad: dugme.getAttribute("aria-label"),
         };
       });
@@ -1751,7 +1753,8 @@ async function main() {
       await s.click("#btnYazi");
       const a = await durum();
       denetle(a.basili === "true" && a.sinif && a.kayit === "1", "anahtar açılınca aria-pressed, sınıf ve sm_yazi güncellenmeli");
-      denetle(a.tus > k.tus && a.harf > k.harf && a.baslik > k.baslik, `büyük yazıda tuş, harf ve başlık büyümeli (${k.tus}→${a.tus}, ${k.harf}→${a.harf})`);
+      denetle(a.tus > k.tus && a.harf > k.harf, `büyük yazıda tuş ve harf büyümeli (${k.tus}→${a.tus}, ${k.harf}→${a.harf})`);
+      denetle(a.baslik === k.baslik, `oyunun adı büyük yazıdan etkilenmemeli, dört düğmeye sığmalı (${k.baslik}→${a.baslik})`);
       denetle(!a.yatayKayma && !a.baslikTasti, "büyük yazıda 375px'te yatay kayma ya da başlık taşması olmamalı (günlük)");
       for (const n of [3, 5]) {       // en dar (5 harf) ve en geniş (3 harf) merdiven
         await s.click("#tabFree"); await s.click(`[data-len="${n}"]`);
@@ -1759,6 +1762,18 @@ async function main() {
         const d = await durum();
         denetle(!d.yatayKayma && !d.baslikTasti, `büyük yazıda 375px'te taşma var (serbest, ${n} harf)`);
       }
+      // Dört ikon düğmesi oyunun adını kesmemeli (kapalıyken de) ve uzun bildirim ekrana sığmalı
+      for (const en of [320, 375, 430]) {
+        await s.setViewportSize({ width: en, height: 667 });
+        await s.evaluate(() => oyun.showToast("Geri alma hakkın bitti. Yarın 1 yeni hak gelir."));
+        const t = await s.evaluate(() => { const r = document.querySelector(".toast").getBoundingClientRect(); return [r.left, r.right, innerWidth]; });
+        denetle(t[0] >= 0 && t[1] <= t[2], `büyük yazıda bildirim ${en}px'te ekrandan taşıyor (${t.map(Math.round)})`);
+        denetle(!(await durum()).baslikTasti, `büyük yazıda oyunun adı ${en}px'te kesiliyor`);
+        await s.click("#btnYazi");
+        denetle(!(await durum()).baslikTasti, `büyük yazı kapalıyken oyunun adı ${en}px'te kesiliyor`);
+        await s.click("#btnYazi");
+      }
+      await s.setViewportSize({ width: 375, height: 667 });
       await s.reload(); await oyunHazir(s);
       const y = await durum();
       denetle(y.basili === "true" && y.sinif && y.tus === a.tus, "büyük yazı yenilemede korunmalı");
