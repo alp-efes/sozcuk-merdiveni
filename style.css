@@ -109,6 +109,7 @@
   --icon-size:  22px;    /* Satır içi SVG ikon */
   --btn-height: 52px;
   --key-height: clamp(44px, 6dvh, 52px);
+  --harf-oran:  0.54;    /* Harf yüksekliğinin blok boyuna oranı (büyük yazıda artar) */
   --tile-max:   clamp(38px, 6.4dvh, 54px);  /* Harf bloğu: ekran boyuna göre */
   --gap:        6px;     /* Harf blokları arası */
   --rung-gap:   10px;    /* Basamaklar arası */
@@ -144,6 +145,20 @@
   --tile: min(var(--tile-max), calc((100vw - 54px - var(--len) * 6px - 2 * var(--side)) / var(--len)));
   --ladder-w: calc(var(--len) * var(--tile) + (var(--len) - 1) * var(--gap) + 2 * var(--rail-pad));
   --pitch: calc(var(--tile) + var(--rung-gap));   /* Bir basamaktan ötekine */
+}
+
+/* Büyük yazı (sm_yazi): yazı boyutları ve klavye büyür, yerleşim aynı kalır.
+   Harf bloğu genişliğe sığdırıldığı için taşmaz; yalnızca harf bloğa daha dolgun oturur. */
+:root.yazi-buyuk {
+  --fs-2xs: 0.875rem;
+  --fs-xs:  0.9375rem;
+  --fs-sm:  1.0625rem;
+  --fs-md:  1.25rem;
+  --fs-lg:  1.375rem;
+  --fs-xl:  1.5rem;
+  --fs-2xl: 1.75rem;
+  --key-height: clamp(52px, 7dvh, 60px);
+  --harf-oran: 0.66;
 }
 
 /* ---------- Sıfırlama ve genel yerleşim ---------- */
@@ -224,7 +239,9 @@ button { font: inherit; color: inherit; }
 }
 .brand-game {
   font-family: var(--font-display);
-  font-size: var(--fs-xl);
+  /* Büyük yazıdan etkilenmez (--fs-* değil): adın genişliği yaklaşık 9 kat yazı boyu; 240px = dört ikon
+     düğmesi, aralıkları, kenar boşlukları ve pay. Dar telefonda küçülür, adı kesmez. */
+  font-size: clamp(0.6875rem, calc((100vw - 240px) / 9.2), 1.375rem);
   font-weight: var(--fw-bold);
   line-height: var(--lh-tight);
   white-space: nowrap;
@@ -249,6 +266,7 @@ button { font: inherit; color: inherit; }
   transition: background var(--dur-base);
 }
 .icon-btn:active { background: var(--surface-2); }
+.icon-btn[aria-pressed="true"]#btnYazi { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
 /* Satır içi SVG ikon: rengi düğmenin metin renginden (currentColor) alır */
 .icon { display: block; width: var(--icon-size); height: var(--icon-size); flex-shrink: 0; }
@@ -557,7 +575,7 @@ button { font: inherit; color: inherit; }
   place-items: center;
   border-radius: var(--radius);
   font-family: var(--font-display);
-  font-size: calc(var(--tile) * 0.54);
+  font-size: calc(var(--tile) * var(--harf-oran));
   font-weight: var(--fw-bold);
   line-height: 1;
   color: var(--text);
@@ -705,7 +723,9 @@ button { font: inherit; color: inherit; }
   pointer-events: none;
   transition: opacity var(--dur-base) var(--ease);
   z-index: var(--z-toast);
-  white-space: nowrap;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--space-4));   /* Büyük yazıda uzun ileti iki yandan kesilmesin */
+  text-align: center;
 }
 .toast.show { opacity: 1; }
 .toast.ok { background: var(--green); }  /* Başarı bildirimi (ör. panoya kopyalandı) */
@@ -1015,10 +1035,6 @@ body.page-body {
 }
 
 /* ---------- Dar ekran ---------- */
-@media (max-width: 399.98px) {
-  .brand-game { font-size: var(--fs-lg); }
-}
 @media (max-width: 359.98px) {
-  .brand-game { font-size: var(--fs-md); }
   .header { padding: 0 var(--space-2); }
 }

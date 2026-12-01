@@ -1726,6 +1726,78 @@ async function main() {
       }
     }
 
+    /* 18) Büyük yazı anahtarı: büyür, taşmaz, yenilemede korunur, depo yazılamasa da bozulmaz */
+    console.log("18. Büyük yazı");
+    {
+      const b = await tarayici.newContext({ viewport: { width: 375, height: 667 } });
+      await disAgiKapat(b);
+      const s = await b.newPage();
+      s.on("pageerror", (e) => sayfaHatalari.push(e.message));
+      await s.goto(ADRES); await oyunHazir(s);
+      const durum = () => s.evaluate(() => {
+        const boy = (sec) => parseFloat(getComputedStyle(document.querySelector(sec)).fontSize);
+        const dugme = document.getElementById("btnYazi"), r = dugme.getBoundingClientRect(), h = document.querySelector(".header");
+        let kayit = null; try { kayit = localStorage.getItem("sm_yazi"); } catch (_) { /* okunamadı */ }
+        return {
+          basili: dugme.getAttribute("aria-pressed"), sinif: document.documentElement.classList.contains("yazi-buyuk"), kayit,
+          tus: boy("#keyboard .key"), harf: boy(".tile"), baslik: boy(".brand-game"),
+          yatayKayma: document.documentElement.scrollWidth > innerWidth,
+          // Oyunun adı kendi kutusunda kırpılır (üç nokta); başlığın taşmasına bakmak bunu görmez
+          baslikTasti: h.scrollWidth > h.clientWidth || (() => { const m = document.querySelector(".brand-game"); return m.scrollWidth > m.clientWidth; })(),
+          dokunma: Math.min(r.width, r.height), ad: dugme.getAttribute("aria-label"),
+        };
+      });
+      const k = await durum();
+      denetle(k.basili === "false" && !k.sinif && k.kayit === null, "büyük yazı başlangıçta kapalı olmalı");
+      denetle(k.ad === "Büyük yazı" && k.dokunma >= 44, `anahtarın adı ya da dokunma alanı yanlış (${k.ad}, ${k.dokunma}px)`);
+      await s.click("#btnYazi");
+      const a = await durum();
+      denetle(a.basili === "true" && a.sinif && a.kayit === "1", "anahtar açılınca aria-pressed, sınıf ve sm_yazi güncellenmeli");
+      denetle(a.tus > k.tus && a.harf > k.harf, `büyük yazıda tuş ve harf büyümeli (${k.tus}→${a.tus}, ${k.harf}→${a.harf})`);
+      denetle(a.baslik === k.baslik, `oyunun adı büyük yazıdan etkilenmemeli, dört düğmeye sığmalı (${k.baslik}→${a.baslik})`);
+      denetle(!a.yatayKayma && !a.baslikTasti, "büyük yazıda 375px'te yatay kayma ya da başlık taşması olmamalı (günlük)");
+      for (const n of [3, 5]) {       // en dar (5 harf) ve en geniş (3 harf) merdiven
+        await s.click("#tabFree"); await s.click(`[data-len="${n}"]`);
+        await s.waitForFunction((n) => oyun.len === n, n);
+        const d = await durum();
+        denetle(!d.yatayKayma && !d.baslikTasti, `büyük yazıda 375px'te taşma var (serbest, ${n} harf)`);
+      }
+      // Dört ikon düğmesi oyunun adını kesmemeli (kapalıyken de) ve uzun bildirim ekrana sığmalı
+      for (const en of [320, 375, 430]) {
+        await s.setViewportSize({ width: en, height: 667 });
+        await s.evaluate(() => oyun.showToast("Geri alma hakkın bitti. Yarın 1 yeni hak gelir."));
+        const t = await s.evaluate(() => { const r = document.querySelector(".toast").getBoundingClientRect(); return [r.left, r.right, innerWidth]; });
+        denetle(t[0] >= 0 && t[1] <= t[2], `büyük yazıda bildirim ${en}px'te ekrandan taşıyor (${t.map(Math.round)})`);
+        denetle(!(await durum()).baslikTasti, `büyük yazıda oyunun adı ${en}px'te kesiliyor`);
+        await s.click("#btnYazi");
+        denetle(!(await durum()).baslikTasti, `büyük yazı kapalıyken oyunun adı ${en}px'te kesiliyor`);
+        await s.click("#btnYazi");
+      }
+      await s.setViewportSize({ width: 375, height: 667 });
+      await s.reload(); await oyunHazir(s);
+      const y = await durum();
+      denetle(y.basili === "true" && y.sinif && y.tus === a.tus, "büyük yazı yenilemede korunmalı");
+      await s.click("#btnYazi");
+      const g = await durum();
+      denetle(g.basili === "false" && !g.sinif && g.kayit === "0" && g.tus === k.tus, "anahtar kapanınca eski boyut ve sm_yazi=0 dönmeli");
+      await b.close();
+
+      // Depo yazılamıyor (gizli pencere): anahtar yine çalışır, hata fırlatmaz
+      const b2 = await tarayici.newContext({ viewport: { width: 375, height: 667 } });
+      await disAgiKapat(b2);
+      await b2.addInitScript(() => {
+        Storage.prototype.getItem = () => { throw new Error("depo yok"); };
+        Storage.prototype.setItem = () => { throw new Error("depo yok"); };
+      });
+      const s2 = await b2.newPage();
+      s2.on("pageerror", (e) => sayfaHatalari.push(e.message));
+      await s2.goto(ADRES); await oyunHazir(s2);
+      await s2.click("#btnYazi");
+      denetle(await s2.evaluate(() => document.documentElement.classList.contains("yazi-buyuk")
+        && document.getElementById("btnYazi").getAttribute("aria-pressed") === "true"), "depo yokken büyük yazı yine açılmalı");
+      await b2.close();
+    }
+
     denetle(sayfaHatalari.length === 0, "sayfada yakalanmamış hata: " + sayfaHatalari.join(" | "));
   } finally {
     if (tarayici) await tarayici.close();
