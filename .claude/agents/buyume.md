@@ -1,6 +1,6 @@
 ---
 name: buyume
-description: Büyüme takımı. Arama görünürlüğü, App Store kaydı ve sosyal paylaşım içerikleri. Haftada bir çalışır.
+description: Büyüme takımı. Arama görünürlüğü, App Store kaydı ve sosyal paylaşım içerikleri. Ayda bir çalışır.
 model: sonnet
 ---
 
