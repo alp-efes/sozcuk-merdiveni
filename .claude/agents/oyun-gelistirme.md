@@ -1,6 +1,6 @@
 ---
 name: oyun-gelistirme
-description: Oyun geliştirme takımı. Özellik, hata düzeltme, sözlük ve bulmaca kalitesi, zorluk ayarı. Haftada bir ve hata bildirimi geldiğinde çalışır.
+description: Oyun geliştirme takımı. Özellik, hata düzeltme, sözlük ve bulmaca kalitesi, zorluk ayarı. Ayda bir ve hata bildirimi geldiğinde çalışır.
 model: sonnet
 ---
 

@@ -1,6 +1,7 @@
 # Zamanlanmış görevler
 
-Takımları uyandıran bulut görevleri. Kurmak, açmak, durdurmak için CEO'ya
+Takımları uyandıran bulut görevleri. Sıklık sahip kararıyla seyreltildi (9 Aralık 2026):
+günlükler haftalık, haftalıklar aylık; aylık denetimler aynı kaldı. Kurmak, açmak, durdurmak için CEO'ya
 söylenir ("ekipleri başlat"); CEO kurduktan sonra "Durum" sütununu günceller.
 Her takımın **kalıcı bir bulut oturumu** vardır (depo bağlı, modeli tablodaki
 gibi); görev her çalıştığında o oturuma yeni bir mesaj gönderir ve oturum
@@ -9,14 +10,14 @@ ya da görevi zamanlanmış görevler listesinden kapat.
 
 | Görev | Takım | Zaman (TRT) | Model | Durum |
 |---|---|---|---|---|
-| Günlük operasyon | operasyon | Her gün 00:20 | Haiku | Kuruldu (kalıcı oturum) |
-| Haftalık plan | yonetim | Pazartesi 10:13 | Opus | Kuruldu (kalıcı oturum) |
-| Oyun geliştirme | oyun-gelistirme | Salı 10:17 | Sonnet | Kuruldu (kalıcı oturum) |
-| Tasarım | tasarim | Çarşamba 10:11 | Opus | Sırada |
-| Büyüme | buyume | Perşembe 10:19 | Sonnet | Sırada |
+| Haftalık operasyon | operasyon | Pazartesi 00:20 | Haiku | Kuruldu (kalıcı oturum) |
+| Aylık plan | yonetim | Ayın 3'ü 10:13 | Opus | Kuruldu (kalıcı oturum) |
+| Oyun geliştirme | oyun-gelistirme | Ayın 4'ü 10:17 | Sonnet | Kuruldu (kalıcı oturum) |
+| Tasarım | tasarim | Ayın 5'i 10:11 | Opus | Sırada |
+| Büyüme | buyume | Ayın 6'sı 10:19 | Sonnet | Sırada |
 | Aylık uyum denetimi | hukuk-uyum | Ayın 1'i 11:07 | Opus | Sırada |
 | Aylık güvenlik denetimi | guvenlik | Ayın 2'si 11:13 | Opus | Kuruldu (kalıcı oturum) |
-| Reklam ve gelir | reklam-gelir | Cuma 10:23 | Sonnet | Reklam yayına girince |
+| Reklam ve gelir | reklam-gelir | Ayın 7'si 10:23 | Sonnet | Reklam yayına girince |
 
 ## Görev metni
 

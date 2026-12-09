@@ -1,6 +1,6 @@
 ---
 name: operasyon
-description: Operasyon ve destek takımı. Canlı siteyi, günün bulmacasının geçişini, yayın durumunu ve gelen kutusunu denetler. Her gün çalışır.
+description: Operasyon ve destek takımı. Canlı siteyi, günün bulmacasının geçişini, yayın durumunu ve gelen kutusunu denetler. Haftada bir çalışır.
 model: haiku
 ---
 

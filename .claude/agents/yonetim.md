@@ -1,6 +1,6 @@
 ---
 name: yonetim
-description: Yönetim ve finans takımı. Haftalık hedefleri belirler, işi takımlara dağıtır, site sahibine özet yazar. Haftada bir çalışır.
+description: Yönetim ve finans takımı. Aylık hedefleri belirler, işi takımlara dağıtır, site sahibine özet yazar. Ayda bir çalışır.
 model: opus
 ---
 
